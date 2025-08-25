@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <link rel="stylesheet" href="common/reset.css">
+    <link rel="stylesheet" href="styles/style.css">
+    <link rel="icon alternate" href="images/icon.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Noto+Sans+JP:wght@100..900&family=Noto+Serif+JP:wght@200..900&display=swap" rel="stylesheet">
+    <title>Ai Matsunawa Portfolio</title>
+  </head>
+  <body>
+    <div id="loader">
+    <div class="spinner"></div>
+        <p class="loaderText">Loading...</p>
+    </div>
+    <header>
+        <div class="siteTitle">
+          <h1><span>Ai Matsunawa</span><span>Portfolio</span></h1>
+        </div>
+        <nav id="siteNav" class="siteNav">
+            <ul>
+                <li><a href="#profileSection">Profile</a></li>
+                <li><a href="#skillsSection">Skills</a></li>
+                <li><a href="#worksSection">Works</a></li>
+                <li><a href="#contactSection">Contact</a></li>
+            </ul>
+        </nav>
+        <button id="menuToggle" class="hamburger"
+            aria-label="メニューを開く" aria-expanded="false">
+        </button>
+        <div id="scrim" class="scrim" hidden></div>
+    </header>
+    
+    <main>
+        <section id="profileSection" class="profileSection">
+          <h2>Profile<span class="heading">プロフィール</span></h2>
+                <div class="profileCon">
+                    <div class="slider">
+                        <div id="slides"></div>
+                        <button id="prev" aria-label="前へ"">&lt;</button>
+                        <button id="next" aria-label="次へ"">&gt;</button>
+                    </div>
+                    <div class="profileText">
+                        <p>松縄 愛（Ai Matsunawa）</p>
+                        <p>現在、職業訓練校でWeb制作を学んでいる受講生です。（就職活動中）<br>
+                            2025年5月中旬からIT未経験で学び始めて、HTML・CSS・JavaScriptの基礎を中心に勉強しています。<br>
+                            AIの力を少し借りながらではありますが、少しずつ自分の力でサイトを形にできるようになってきました。</p>
+                        <p>趣味は国内旅行と写真撮影で、これまでに国内のみではありますが数回の移住経験があります。<br>
+                            新しい環境に適応することを通じて柔軟性や観察力を培いました。<br>
+                            Web制作においても、多様な視点を持って構成を考えることを意識しています。</p>
+                    </div>    
+                </div>            
+        </section>    
+        <section id="skillsSection" class="skillsSection">  
+            <h2>Skills<span class="heading">スキル</span></h2>
+            <div class="skillsCon">                
+                <div class="skillsText">
+                    <ul>
+                        <li>HTML / CSS3 の基本的なマークアップ・スタイリング</li>
+                        <li>レスポンシブデザイン（PC・スマホ対応）</li>
+                        <li>JavaScript（簡単な動きの実装）</li>
+                    </ul>
+                    <p>※まだ学習中ですが、基礎を活かして小規模なWebサイトを作れるようになりました。</p>
+                </div>
+                <div class="skillsBox">サンプルページ準備中</div>    
+            </div>    
+        </section>
+        <section id="worksSection" class="worksSection">
+            <h2>Works<span class="heading">制作したもの</span></h2>            
+                <article class="workItem">                  
+                    <h3>台湾観光紹介サイト</h3>
+                    <div class="workCon">
+                        <div class="workText">
+                            <p>台湾の観光地を紹介する授業課題です。<br>
+                                こちらもFigmaで配布されたデザインカンプを参照し制作したものです。この課題はグループ演習だったので、他のメンバーとコミュニケーション
+                                をとりながら作成することを意識しました。
+                                Gridレイアウトを用いて、観光スポットの写真とテキストを配置しました。<br>
+                                写真が見やすいようにobject-fitを使用し、PC・スマホの両方で違和感のない表示になるよう工夫しました。</p>
+                            <p>使用技術: HTML / CSS /JavaScript</p>
+                            <p>作成時間:54時間 4人 / 担当ページ：台南</p>
+                            <a href="#">GitHub</a>
+                        </div>    
+                        <a href="taiwanTravel/tainan/index.html" target="_blank" class="link"><img src="images/tainan.jpg" alt="台南の観光紹介スクリーンショット"></a>
+                    </div>    
+                </article>
+                <article class="workItem">    
+                    <h3>架空リフォーム会社サイト</h3>
+                    <div class="workCon">
+                        <a href="renovation/index.html" target="_blank" class="link"><img src="images/Design House Renovations.jpg" alt="リフォーム会社スクリーンショット"></a>
+                        <div class="workText">
+                            <p>授業課題として作成した、リフォーム会社のサービス紹介サイトです。<br>
+                                Figmaで配布されたデザインカンプを参照し職業訓練校に入校し約1カ月が経過した頃に制作したものです。<br>
+                                スマートフォンでも見やすいようにレスポンシブ対応を行い、シンプルで清潔感のあるデザインを意識しました。</p>
+                            <p>使用技術: HTML / CSS </p>
+                            <p>作成時間:52時間</p>
+                            <a href="#">GitHub</a>
+                        </div>    
+                    </div>
+                </article>
+                <div class="about">
+                    <a href="#" class="workBut"><span>その他の作成したもの（準備中）</span></a>
+                    <p class="comment">最後までご覧いただきありがとうございました。<br>ぜひご気軽にお問い合わせください。</p>
+                </div>      
+        </section>
+        <section id="contactSection" class="contactSection">
+            <h2>Contact<span class="heading">お問い合せ</span></h2>
+            <div class="contactCon">
+                <form action="#" method="POST">
+                    <div class="formGroup">
+                        <label for="name">お名前</label>
+                        <input type="text" id="name" name="name" placeholder="例: 山田太郎" required>
+                    </div>
+                    <div class="formGroup">
+                        <label for="email">メールアドレス</label>
+                        <input type="email" id="email" name="_replyto" placeholder="example@example.com" required>
+                    </div>
+                    <div class="formGroup">
+                        <label for="message">メッセージ</label>
+                        <textarea id="message" name="message" rows="8" placeholder="お問い合わせ内容を入力してください" required></textarea>
+                    </div>
+                    <div class="formBut">
+                        <button type="submit" id="subBut">送信</button>
+                        <p>Attention!ダミーです。送信できません</p>
+                    </div>    
+                </form>            
+            </div>            
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2025 Ai Matsunawa Portfolio</p>
+        <p>Contact: example*example.com</p>
+        <p>お手数ですが[*]を[@]に変えて送信してください</p>
+        <p>
+            <a href="https://github.com/username">GitHub</a> | 
+        </p>
+    </footer>
+    
+    <!-- ボタン -->
+        <button id="toTop" aria-label="トップへ戻る"></button>
+    <script src="scripts/script.js"></script>
+  </body>  
+</html>  
+

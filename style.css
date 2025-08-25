@@ -1,0 +1,558 @@
+@charset "utf-8" ;
+/*z-indx指定メモ　通常UI: 0（未指定）固定ヘッダー/ボタン: 10–50/ドロワー/メニュー: 100–200/モーダル: 300–400/画面覆うローダー: 1000*/
+
+html {
+    background-image: url(../images/pattern-checker.svg);
+    background-repeat: repeat;
+    background-size: 24px 24px;
+    background-color: #eae8f2ab;
+    background-attachment: fixed;
+}
+body{
+    font-size: 20px;
+    font-family: "Noto Sans JP", sans-serif;  
+    margin: 0 auto;
+}
+/*======ヘッダー=======*/
+header{
+    width: 100%;
+    display: flex;
+    height: 650px;
+    background-color: #eae8f2;
+}
+.siteTitle{
+    background-image: url(../images/header.jpg);
+    background-repeat: no-repeat;  
+    background-position: center;    
+    background-size: cover;     
+    flex: 4;
+    position: relative;
+}
+h1{
+    font-size: 48px;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 400; 
+    color: #ffffff;
+    position: absolute;
+    top: 12%; left: 4%;
+    display: flex;
+    flex-direction: column;
+}
+h1>span{
+    text-align: right;
+}
+.siteNav{
+    font-size: 36px;
+    font-family: "Noto Serif JP", serif;
+    padding: 4% 2%;
+    flex: 1;
+}
+.siteNav ul li{
+    margin: 20px 12px;
+}
+.siteNav ul li a {
+    transition: color 0.3s ease;
+}
+.siteNav ul li a:hover {
+    color: #005f99;
+}
+.hamburger, .scrim{
+   width: 0; height: 0;
+}
+/*======共通=======*/
+main{
+    max-width: 1200px;
+    margin: 0 auto;
+}
+h2{
+    font-size: 36px;
+    font-family: "Noto Serif JP", serif;
+    font-weight: 500;
+    border-bottom: #688989 dotted 1px;
+    margin: 20px 0;
+}
+.heading{
+    font-size: 0.6em;
+    padding: 0 20px;
+}
+section{
+    width: 95%;
+    margin: 20px auto;
+    padding: 32px;
+    background-color: #eae8f2ad;
+    border-radius: 5px;
+    opacity: 0;
+    transform: translateY(40px); /* 下からずらしておく */
+    transition: all 0.8s ease-out;
+}
+section.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+/*======自己紹介=======*/
+.profileCon{
+    display: flex;
+    gap: 40px;
+}
+.slider {
+  position: relative;
+  overflow: hidden;
+  width: 400px;
+  margin: auto;
+  border: 2px solid #ccc;
+}
+#slides {
+  display: flex;
+  transition: transform 0.5s ease;
+}
+#slides img {
+  width: 100%;
+  flex-shrink: 0;
+}
+#prev, #next{
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0,0,0,0.5);
+  color: white;
+  border: none;
+  border-radius: 60%;
+  padding: 10px;
+  cursor: pointer;
+}
+#prev { left: 1%; }
+#next { right: 1%; }
+
+.profileText{
+    line-height: 1.6;
+    flex: 2;
+}
+
+/*======スキル=======*/
+.skillsCon{
+    display: flex;
+    gap: 80px;
+}
+.skillsBox{
+    width: 300px;
+    background-color:  rgba(214, 224, 241);
+    border: #688989 solid 4px;
+    border-radius: 5px;
+    text-align: center;
+}
+.skillsText{
+    align-self: center;
+    line-height: 1.6;
+}
+.skillsText ul li{
+    list-style-type: square;
+    margin: 0 0 0 4%;
+}
+.skillsText p{
+    font-size: 0.9em;
+}
+
+/*======作成物=======*/
+.workItem{
+    margin: 20px auto;
+    padding: 10px;
+    background-color: rgba(214, 224, 241);
+    border-radius: 5px;
+}
+h3{
+    font-size: 24px;
+    font-weight: bold;
+    margin: 20px 0 0 20px;
+}
+.workCon{
+    display: flex;
+    gap: 80px;
+    margin: 20px auto 0 auto;
+}
+.link{
+    margin: 20px;
+}
+.link img{
+    width: 300;
+    height: 450px;
+    object-fit: cover;
+    object-position: top;
+    border-radius: 5px;
+    margin: 12px;
+    cursor: pointer;
+    /* なめらかに動かす準備 */
+    transition: transform .25s ease, filter .25s ease, box-shadow .25s ease;
+    will-change: transform;
+}
+/* ホバー＆キーボードフォーカス時に 1.04倍だけ拡大 */
+.link img:is(:hover, :focus-visible){
+    transform: scale(1.04);
+    filter: brightness(1.03) saturate(1.02); /* ほんのり明るく */
+    box-shadow: 0 10px 24px rgba(0,0,0,.15); /* うっすら影で浮かす */
+    }
+
+/* タッチ環境の“押した感”（任意） */
+.link img:active{
+    transform: scale(1.02);
+}
+.workText{
+    align-self: center;
+    line-height: 1.6;
+}
+.about{
+    display: flex;
+    gap: 60px;
+}
+.workBut{
+    width: 50%;
+    height: 10vw;
+    display: flex;
+    background-image: url(../images/img11.jpg); 
+    background-repeat: no-repeat;  
+    background-position: 30% 95%;    
+    background-size: cover;
+    border-radius: 5px;
+    cursor: pointer;
+    position: relative;                         
+}
+.workBut>span{
+    background-color: rgba(220, 214, 214, 0.497);
+    border-radius: 8px;
+    position: absolute;
+    font-size: 24px;
+    top: 8px;
+    left: 10px;
+}
+.comment{
+    align-self: center;
+}
+/*======お問合せ=======*/
+.contactCon{
+    margin: 8px auto;
+}
+form{
+    margin: 0 auto;
+}
+.formGroup {
+    width: 60%;
+    margin: 8px auto;
+}
+label {
+  display: block;
+  margin: 20px auto 8px auto;
+  font-weight: bold;
+}
+input, textarea {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ccc;
+    background-color: #ffffff;
+    border-radius: 4px;
+    font-size: 14px;
+}
+.formBut{
+    text-align: center;
+}
+.formBut p{
+    color: red;
+    font-weight: bold;
+}
+#subBut {
+    background: #688989;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+    margin: 12px;
+}
+#subBut:hover {
+    background: #005f99;
+}
+/*======フッター=======*/
+footer{
+    background-color: #688989;
+    color: #ffffff;
+    width: 100%;
+    text-align: center;
+    line-height: 1.6;
+
+}
+/* topへ戻るボタン */
+#toTop {
+    position: fixed;
+    bottom: 20px;
+    right: 0;
+    width:clamp(44px,8vw,72px); height:clamp(44px,8vw,72px);
+    display: none;                  
+    cursor: pointer;
+    background: url(../images/topButton.png)
+                no-repeat center/contain;        
+}
+
+/* ===== ローディング（最低2秒表示用CSS） ===== */
+
+/* ローディング中はスクロールさせない（htmlとbody両方） */
+html.is-loading,
+html.is-loading body { 
+    overflow: hidden; 
+}
+
+/* 画面全体を覆うローダー */
+#loader{
+    position: fixed;           /* 画面に固定配置 */
+    inset: 0;                  /* top/right/bottom/left を全部0にして全画面 */
+    display: flex;             /* 中身をflexで配置 */
+    flex-direction: column;    /* 縦並び */
+    align-items: center;       /* 横方向中央揃え */
+    justify-content: center;   /* 縦方向中央揃え */
+    gap: 12px;                 /* スピナーと文字の間隔 */
+    background: #eae8f2;       /* ページ雰囲気に合わせた背景色 */
+    color: #333;               /* 文字色 */
+    z-index: 1000;             /* 最前面に表示 */
+    opacity: 1;                /* 初期状態は不透明 */
+    transition: opacity .4s ease; /* フェードアウト用のアニメーション */
+}
+
+/* 非表示状態にするクラス（JSで付与される） */
+#loader.hide{
+    opacity: 0;                /* フェードアウトで透明にする */
+    pointer-events: none;      /* 背景操作を有効にするためクリックを通す */
+}
+
+/* スピナー（円がくるくる回るやつ） */
+.spinner{
+    width: 48px;              
+    height: 48px;              
+    border: 4px solid rgba(0,0,0,.1); /* 薄い円の枠線 */
+    border-top-color: #005f99; /* 上側だけ色を付ける（これが回転して見える） */
+    border-radius: 50%;        /* 円形にする */
+    animation: spin 1s linear infinite; /* 1秒で1回転、ずっと繰り返す */
+}
+
+/* スピナーの回転アニメーション */
+@keyframes spin { 
+    to { transform: rotate(360deg); }  /* 360度回す */
+}
+
+/* 動きに弱い人向け設定 → スピナーを止める */
+@media (prefers-reduced-motion: reduce){
+.spinner{ animation: none; }
+}
+
+/* ローディング中に表示するテキスト */
+.loadeText{
+    font-size: 14px;           /* 文字サイズ */
+    letter-spacing: .04em;     /* 文字の間隔 */
+    opacity: .7;               /* 少し薄くして控えめに */
+}
+
+@media screen and (max-width:768px){
+body{
+    font-size: 16px;
+    min-width: 320px;
+}
+/*======ヘッダー=======*/
+header{
+    width: 100%;
+    height: 400px;
+}
+.siteTitle{
+    background-position: 30% 10%;
+    height: 100%;        
+}
+h1{
+    font-size: 32px;
+}
+h1>span{
+    text-align: left;
+}
+/* 初期（閉じてるとき） */
+.hamburger {    
+    position: fixed;
+    top: 4%; right: 2%;
+    width: 12%; height: 6%;
+    border: none;
+    border-radius: 25%;
+    z-index: 120;
+    background: url(../images/menu.svg) no-repeat center/contain;
+    background-color: #eae8f2ad;
+}
+/* 開いてるときだけ × に */
+.hamburger[aria-expanded="true"] {
+    background: url(../images/close.svg) no-repeat center/contain;
+}
+/* フォーカス時の枠だけ消す。背景は触らない */
+.hamburger:focus,
+.hamburger:active {
+    outline: none;
+    background-color: transparent; /* ←塗りつぶししない */
+}
+.siteNav {
+    position: fixed;
+    inset: 0 0 0 auto; /* 右からスライドイン */
+    width: min(78vw, 320px);
+    background: #eae8f2ad;
+    transform: translateX(100%);
+    transition: transform .25s ease;
+    z-index: 120;
+    padding: 80px 20px 24px;
+    display: block; /* PCと違って表示する */
+}
+.siteNav.open {
+    transform: translateX(0);
+}
+.siteNav ul {
+    margin: 0; padding: 0;
+}
+.siteNav li { margin: 16px 0; }
+.siteNav a {
+    font-size: 28px;
+    text-decoration: none;
+}    
+.scrim {   
+    position: fixed;
+    inset: 0;
+    z-index: 110;
+    opacity: 0;
+    transition: opacity .2s ease;
+}
+.scrim.show { opacity: 1; }
+body.menu-open { overflow: hidden; }
+.hamburger:focus,
+.hamburger:active {
+    outline: none;          /* デフォのフォーカス枠消す */
+    background-color: transparent; /* 塗りつぶしリセット */
+}
+
+/*======共通=======*/
+main{
+   
+    margin: 0 auto;
+}
+h2{
+    font-size: 28px;
+    font-weight: 500;
+    margin: 10px 0;
+}
+section{
+    margin: 20px auto;
+    padding: 10px;
+}
+/*======自己紹介=======*/
+.profileCon{
+    display: grid;
+    grid-template-rows: auto 1fr;
+    gap: 20px;
+}
+.profileText{
+    grid-row: 1/2;
+}
+.slider{
+    grid-row: 2/3;
+    width: 100%;
+}
+/*======スキル=======*/
+.skillsCon{
+    display: block;
+    gap: 20px;
+    margin: 0 auto;
+}
+.skillsBox{
+    width: 300px;
+    margin: 20px auto;
+}
+.skillsText ul li{
+    margin: 0 0 0 8%;
+}
+.skillsText p{
+    margin-top: 4px;
+}
+/*======作成物=======*/
+.workItem{
+    margin: 20px auto;
+    padding: 10px;
+}
+h3{
+    font-size: 20px;
+}
+.workCon{
+    display: grid;
+    grid-template-rows: auto auto;
+    gap: 10px;
+    margin: 0 auto;
+}
+.link{
+    margin: 0 auto;
+    grid-row: 1/2;
+}
+.link img{
+    width: 240px;
+    height: 360px;
+    object-position: top;
+}
+.workText{
+    grid-row: 2/3;
+}
+.about{
+    display: block;
+}
+.workBut{
+    background-position: 15% 90%;
+    width: 100%;
+    height: 16vw;                        
+}
+.workBut>span{
+    font-size: 16px;
+    left: 1%;
+}
+.comment{
+    margin-top: 20px;
+    font-size: 14px;
+    text-align: center;
+}
+/*======お問合せ=======*/
+.contactCon{
+    margin: 8px auto;
+}
+.formGroup {
+    width: 100%;
+    margin: 8px auto;
+}
+label {
+  display: block;
+  margin: 4px auto;
+  font-weight: bold;
+}
+input, textarea {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ccc;
+    background-color: #ffffff;
+    border-radius: 4px;
+    font-size: 14px;
+}
+.formBut{
+    text-align: center;
+}
+.formBut p{
+    color: red;
+    font-weight: bold;
+}
+#subBut {
+    background: #688989;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+    margin: 12px;
+}
+#subBut:hover {
+    background: #005f99;
+}
+/*======フッター=======*/
+footer{
+    padding: 10px 0;
+}
+}
